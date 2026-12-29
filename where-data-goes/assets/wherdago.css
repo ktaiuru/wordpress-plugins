@@ -1,0 +1,8 @@
+.wherdago-intro { max-width: 60em; font-size: 14px; }
+.wherdago-scan-box { background: #fff; border: 1px solid #c3c4c7; padding: 4px 16px 8px; margin: 16px 0; max-width: 60em; }
+#wherdago-frames iframe { position: absolute; left: -10000px; width: 1280px; height: 900px; border: 0; }
+.wherdago-chip { display: inline-block; background: #fcf0f1; border: 1px solid #f0b8bc; border-radius: 3px; padding: 2px 8px; margin: 0 4px 4px 0; }
+.wherdago-chip.wherdago-nz { background: #edfaef; border-color: #68de7c; }
+.wherdago-chip.wherdago-unknown { background: #f6f7f7; border-color: #c3c4c7; }
+.wherdago-table td { vertical-align: top; }
+.wherdago-detail { color: #50575e; font-size: 12px; max-width: 24em; }
