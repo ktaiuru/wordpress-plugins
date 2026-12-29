@@ -8,6 +8,7 @@ WordPress plugins for te reo Māori, New Zealand English and data sovereignty, b
 | [Te Reo Tags](te-reo-tags/) | 1.0.0 | Marks te reo Māori words and phrases as Māori, so screen readers pronounce them properly and search engines recognise them. |
 | [Kupu Explanations](kupu-explanations/) | 1.0.0 | Gives te reo Māori words in posts a short explanation that readers can open, from a glossary the site controls. |
 | [Where Data Goes](where-data-goes/) | 1.0.0 | Finds outside services a site sends data to, and shows the country each company is based in. |
+| [NZ Place Names Check](nz-place-names-check/) | 1.0.0 | Flags out-of-date and anglicised New Zealand place names, using the official NZ Gazetteer. |
 
 ## Installing a plugin
 
