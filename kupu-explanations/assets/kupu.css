@@ -1,0 +1,34 @@
+.kupu-term {
+	all: unset;
+	cursor: help;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline dotted;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.kupu-term:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.kupu-term[aria-expanded="true"] { text-decoration-style: solid; }
+.kupu-pop {
+	position: absolute;
+	z-index: 100000;
+	box-sizing: border-box;
+	background: #fff;
+	color: #1e1e1e;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+	padding: 12px 14px;
+	font-size: 0.9rem;
+	line-height: 1.45;
+	text-align: left;
+}
+.kupu-pop[hidden] { display: none; }
+.kupu-pop strong { display: block; font-size: 1.05em; margin-bottom: 2px; }
+.kupu-pop p { margin: 0 0 6px; }
+.kupu-pop a { font-size: 0.9em; }
+.kupu-glossary dt { font-weight: 700; margin-top: 1em; }
+.kupu-glossary dd { margin: .2em 0 0; }
+@media (prefers-color-scheme: dark) {
+	.kupu-pop { background: #1e1e1e; color: #f0f0f0; border-color: #50575e; }
+}
