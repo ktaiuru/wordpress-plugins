@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Te Ngutu Kura Version 4
  * Description: Spell checking in New Zealand English with te reo Māori. Finds missing macrons, US spellings and typos in the block editor and the Classic editor, and scans the whole site. Settings → Te Ngutu Kura holds the site dictionary.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author:      Karaitiana Taiuru
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Taiuru_NZ_Spellcheck {
 
-	const VERSION = '1.0.0';
+	const VERSION = '1.0.1';
 	const OPTION  = 'nzsc_site_words';
 
 	public static function init() {

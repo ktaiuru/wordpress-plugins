@@ -115,6 +115,25 @@ export function blockAdapter() {
 		return v;
 	}
 
+	// Selecting a block makes WordPress switch the sidebar to its Block tab, which hides the
+	// spell check box. Switch back to the Post tab when that happens.
+	function keepPostTab() {
+		const area = () => {
+			const s = wp.data.select( 'core/interface' );
+			return s && s.getActiveComplementaryArea ? s.getActiveComplementaryArea( 'core' ) : null;
+		};
+		if ( area() !== 'edit-post/document' ) {
+			return;
+		}
+		const stop = wp.data.subscribe( () => {
+			if ( area() === 'edit-post/block' ) {
+				stop();
+				dispatch( 'core/interface' ).enableComplementaryArea( 'core', 'edit-post/document' );
+			}
+		} );
+		setTimeout( stop, 1000 );
+	}
+
 	const title = () => editorSel().getEditedPostAttribute( 'title' ) || '';
 
 	return {
@@ -173,6 +192,7 @@ export function blockAdapter() {
 					}
 				}
 				if ( count && i++ === n ) {
+					keepPostTab();
 					dispatch( 'core/block-editor' ).selectBlock( b.clientId );
 					const find = ( doc ) => doc && doc.querySelector( `[data-block="${ b.clientId }"]` );
 					const frame = document.querySelector( 'iframe[name="editor-canvas"]' );

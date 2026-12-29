@@ -294,7 +294,9 @@ function siteScan( root ) {
 	async function fetchAll( type ) {
 		const items = [];
 		for ( let page = 1; ; page++ ) {
-			const url = `${ CFG.restUrl }wp/v2/${ type }?context=edit&status=publish&per_page=50&page=${ page }&_fields=id,title,link,content`;
+			// With "Plain" permalinks the REST address already has a query string (index.php?rest_route=/).
+			const join = CFG.restUrl.includes( '?' ) ? '&' : '?';
+			const url = `${ CFG.restUrl }wp/v2/${ type }${ join }context=edit&status=publish&per_page=50&page=${ page }&_fields=id,title,link,content`;
 			const r = await fetch( url, { credentials: 'same-origin', headers: { 'X-WP-Nonce': CFG.restNonce } } );
 			if ( ! r.ok ) {
 				if ( page > 1 && r.status === 400 ) {
